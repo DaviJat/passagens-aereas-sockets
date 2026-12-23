@@ -1,24 +1,26 @@
-# Venda de Passagens Aéreas com Sockets TCP/IP
+# Airline Ticket Sales over TCP/IP Sockets
 
-Sistema cliente-servidor para compra de passagens entre dez cidades brasileiras. A comunicação usa sockets TCP/IP e um protocolo próprio em JSON, sem frameworks de rede.
+**English** | [Português](README.pt-BR.md)
 
-Projeto do Problema 1 da disciplina TEC 502 (MI - Concorrência e Conectividade), da Universidade Estadual de Feira de Santana (UEFS), desenvolvido em 2024 por Davi Jatobá Galdino e Gabriel Sena Barbosa.
+Client-server system for buying tickets between ten Brazilian cities. Client and server communicate through TCP/IP sockets and a custom JSON protocol, without any networking framework.
 
-## Funcionalidades
+University project for the Concurrency and Connectivity course (TEC 502) at the State University of Feira de Santana (UEFS), Brazil, developed in 2024 by Davi Jatobá Galdino and Gabriel Sena Barbosa.
 
-- Busca das 10 menores rotas entre duas cidades, diretas ou com conexões.
-- Compra de uma rota completa, com atualização das passagens de cada trecho.
-- Atendimento de vários clientes ao mesmo tempo, com uma *thread* por conexão.
-- Interface gráfica em Tkinter montada a partir das respostas do servidor.
-- Simulador de cliente, sem interface, para testes com vários contêineres.
+## Features
 
-## Tecnologias
+- Finds the 10 shortest routes between two cities, direct or with connections.
+- Buys a complete route and updates the tickets of each leg.
+- Serves several clients at the same time, with one thread per connection.
+- Tkinter interface built from the server's responses.
+- Client simulator, with no interface, for tests with several containers.
 
-Python, `socket`, `threading`, Tkinter, NetworkX, Docker e Docker Compose.
+## Tech stack
 
-## Protocolo
+Python, `socket`, `threading`, Tkinter, NetworkX, Docker and Docker Compose.
 
-Cada requisição abre uma conexão, recebe uma resposta e é encerrada. O cliente envia o método e os dados:
+## Protocol
+
+Each request opens a connection, receives a response and closes. The client sends the method and its data:
 
 ```json
 {
@@ -27,29 +29,29 @@ Cada requisição abre uma conexão, recebe uma resposta e é encerrada. O clien
 }
 ```
 
-| Método | O que faz |
+| Method | Description |
 | --- | --- |
-| `menu_principal` | Retorna a tela inicial |
-| `escolher_destino` | Retorna a seleção de origem e destino |
-| `trechos_disponiveis` | Lista as rotas entre as duas cidades |
-| `comprar_rota` | Compra a rota escolhida |
+| `menu_principal` | Returns the main screen |
+| `escolher_destino` | Returns the origin and destination selection |
+| `trechos_disponiveis` | Lists the routes between the two cities |
+| `comprar_rota` | Buys the chosen route |
 
-O servidor responde com `page_layout`, a lista de botões, seleções e mensagens que o cliente deve exibir.
+The server responds with `page_layout`, the list of buttons, selects and messages that the client must display.
 
-## Como executar
+## How to run
 
-### Com Docker
+### With Docker
 
-Inicia o servidor e seis clientes simulados:
+Starts the server and six simulated clients:
 
 ```bash
 cd VendePass
 docker compose up --build
 ```
 
-### Com a interface gráfica
+### With the graphical interface
 
-Requer Python 3 com Tkinter. Inicie o servidor:
+Requires Python 3 with Tkinter. Start the server:
 
 ```bash
 pip install networkx
@@ -57,25 +59,25 @@ cd VendePass/servidor
 python servidor.py
 ```
 
-O terminal mostra o IP e a porta do servidor. Em outro terminal, abra o cliente e informe esses dados:
+The terminal shows the server's IP and port. In another terminal, open the client and enter them:
 
 ```bash
 cd VendePass/cliente
 python cliente.py
 ```
 
-As passagens ficam salvas em `distancias.plk`. Para restaurar as quantidades iniciais, apague esse arquivo e reinicie o servidor.
+Tickets are saved in `distancias.plk`. To restore the initial amounts, delete this file and restart the server.
 
-## Estrutura
+## Project structure
 
 ```text
 .
-├── VendePass/           # Sistema final
-│   ├── cliente/         # Interface gráfica e simulador
-│   └── servidor/        # Servidor, rotas e regras de compra
-├── cliente-servidor/    # Protótipos de comunicação
-├── Trecho/              # Protótipo de busca de rotas
-└── docs/                # Relatório do projeto
+├── VendePass/           # Final system
+│   ├── cliente/         # Graphical interface and simulator
+│   └── servidor/        # Server, routes and purchase rules
+├── cliente-servidor/    # Communication prototypes
+├── Trecho/              # Route search prototype
+└── docs/                # Project report
 ```
 
-O [relatório completo](docs/relatorio.md) descreve as decisões de projeto e os testes.
+The [full report](docs/relatorio.md), in Portuguese, describes the design decisions and tests.
