@@ -1,5 +1,7 @@
 # Venda de Passagens Aéreas com Sockets TCP/IP
 
+**Português** | [English](README.en.md)
+
 Sistema cliente-servidor para compra de passagens entre dez cidades brasileiras. A comunicação usa sockets TCP/IP e um protocolo próprio em JSON, sem frameworks de rede.
 
 Projeto do Problema 1 da disciplina TEC 502 (MI - Concorrência e Conectividade), da Universidade Estadual de Feira de Santana (UEFS), desenvolvido em 2024 por Davi Jatobá Galdino e Gabriel Sena Barbosa.
